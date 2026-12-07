@@ -67,15 +67,19 @@ function dateFmt(epoch, zone) {
   return new Intl.DateTimeFormat('en-GB', {timeZone:zone, weekday:'long', year:'numeric', month:'long', day:'numeric'}).format(new Date(epoch));
 }
 function render() {
-  if (anchorEpoch === null) return;
-  const now = anchorEpoch + (performance.now() - anchorPerf);
-  $('ist').textContent = fmt(now, 'Asia/Kolkata');
-  $('utc').textContent = fmt(now, 'UTC');
-  $('ist-date').textContent = dateFmt(now, 'Asia/Kolkata');
-  $('utc-date').textContent = dateFmt(now, 'UTC');
-  if (info && info.sample_age_seconds !== null) {
-    const age = info.sample_age_seconds + (performance.now() - anchorPerf)/1000;
-    $('age').textContent = Math.floor(age) + ' s';
+  if (anchorEpoch !== null) {
+    const now = anchorEpoch + (performance.now() - anchorPerf);
+
+    $('ist').textContent = fmt(now, 'Asia/Kolkata');
+    $('utc').textContent = fmt(now, 'UTC');
+    $('ist-date').textContent = dateFmt(now, 'Asia/Kolkata');
+    $('utc-date').textContent = dateFmt(now, 'UTC');
+
+    if (info && info.sample_age_seconds != null) {
+      const age = info.sample_age_seconds +
+        (performance.now() - anchorPerf) / 1000;
+      $('age').textContent = Math.floor(age) + ' s';
+    }
   }
   requestAnimationFrame(render);
 }
