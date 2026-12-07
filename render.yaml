@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: nist-atomic-time-clock
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/time
